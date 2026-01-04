@@ -1,53 +1,89 @@
 {
   "folders": [
-    { "path": "." }
+    {
+      "name": "Backend",
+      "path": "backend"
+    },
+    {
+      "name": "Mobile App",
+      "path": "frontend"
+    },
+    {
+      "name": "Web",
+      "path": "web"
+    }
   ],
 
   "settings": {
-    "editor.formatOnSave": true,
-    "files.exclude": {
-      "**/__pycache__": true,
-      "**/node_modules": true,
-      "**/.expo": true,
-      "**/dist": true
-    }
+    // 🔁 Odporúčané rozšírenia
+    "extensions.ignoreRecommendations": false,
+    "extensions.recommendations": [
+      "ms-python.python",
+      "ms-python.vscode-pylance",
+      "esbenp.prettier-vscode",
+      "dbaeumer.vscode-eslint",
+      "eamodio.gitlens",
+      "formulahendry.auto-close-tag",
+      "formulahendry.auto-rename-tag"
+    ],
+
+    // 🐍 Python backend
+    "python.defaultInterpreterPath": "${workspaceFolder:Backend}/.venv/bin/python",
+    "python.terminal.activateEnvironment": true,
+
+    // ✅ Prettier formátovač
+    "[javascript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[typescript]": { "editor.defaultFormatter": "esbenp.prettier-vscode" },
+    "[json]": { "editor.defaultFormatter": "esbenp.prettier-vscode" }
   },
 
+  // 🧪 Tasky (presne Ludimus štýl)
   "tasks": {
     "version": "2.0.0",
     "tasks": [
       {
-        "label": "▶ Run backend (Django)",
+        "label": "Run Django Server",
         "type": "shell",
         "command": "source .venv/bin/activate && python manage.py runserver",
         "options": {
-          "cwd": "${workspaceFolder}/backend"
+          "cwd": "${workspaceFolder:Backend}"
         },
+        "problemMatcher": [],
         "presentation": {
-          "panel": "new"
+          "reveal": "always",
+          "panel": "dedicated"
         }
       },
       {
-        "label": "▶ Run web (React)",
-        "type": "shell",
-        "command": "npm run dev",
-        "options": {
-          "cwd": "${workspaceFolder}/web"
-        },
-        "presentation": {
-          "panel": "new"
-        }
-      },
-      {
-        "label": "▶ Run frontend (Expo)",
+        "label": "Start Expo App",
         "type": "shell",
         "command": "npx expo start",
         "options": {
-          "cwd": "${workspaceFolder}/frontend"
+          "cwd": "${workspaceFolder:Mobile App}"
         },
+        "problemMatcher": [],
         "presentation": {
-          "panel": "new"
+          "reveal": "always",
+          "panel": "dedicated"
         }
+      },
+      {
+        "label": "Start Web App",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder:Web}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "reveal": "always",
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "Run All Servers",
+        "dependsOn": ["Run Django Server", "Start Expo App", "Start Web App"],
+        "dependsOrder": "parallel"
       }
     ]
   }
