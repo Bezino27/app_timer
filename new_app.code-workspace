@@ -1,0 +1,54 @@
+{
+  "folders": [
+    { "path": "." }
+  ],
+
+  "settings": {
+    "editor.formatOnSave": true,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "**/.expo": true,
+      "**/dist": true
+    }
+  },
+
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "▶ Run backend (Django)",
+        "type": "shell",
+        "command": "source .venv/bin/activate && python manage.py runserver",
+        "options": {
+          "cwd": "${workspaceFolder}/backend"
+        },
+        "presentation": {
+          "panel": "new"
+        }
+      },
+      {
+        "label": "▶ Run web (React)",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder}/web"
+        },
+        "presentation": {
+          "panel": "new"
+        }
+      },
+      {
+        "label": "▶ Run frontend (Expo)",
+        "type": "shell",
+        "command": "npx expo start",
+        "options": {
+          "cwd": "${workspaceFolder}/frontend"
+        },
+        "presentation": {
+          "panel": "new"
+        }
+      }
+    ]
+  }
+}
